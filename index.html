@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أبطال الرياضيات — الصف الأول الثانوي (الجزء الأول والثاني)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #131b33;
+      --surface-2: #1b2647;
+      --text: #f3f6ff;
+      --muted: #a9b6d9;
+      --accent: #6c63ff;
+      --accent-2: #00d4aa;
+      --warn: #ffb703;
+      --danger: #ff4d6d;
+      --ok: #2ec4b6;
+      --border: rgba(255,255,255,0.12);
+      --radius: 18px;
+    }
+    body.light {
+      --bg: #f4f7ff;
+      --surface: #ffffff;
+      --surface-2: #eef2ff;
+      --text: #12182b;
+      --muted: #526080;
+      --border: rgba(18,24,43,0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Tajawal", "Cairo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+    .header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand h1 {
+      margin: 0;
+      font-family: "Cairo", sans-serif;
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+    .brand small { color: var(--muted); }
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    button:hover { transform: translateY(-1px); }
+    button.active, button.primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: transparent;
+    }
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 18px 16px 48px;
+    }
+    .switcher, .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .card h3 { margin: 0 0 6px; font-family: "Cairo", sans-serif; }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--accent-2) 18%, transparent);
+      color: var(--accent-2);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .bar {
+      height: 8px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 10px 0;
+    }
+    .bar > i {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      width: 0%;
+    }
+    .options { display: grid; gap: 8px; margin: 12px 0; }
+    .opt { text-align: right; width: 100%; }
+    .opt.correct { background: color-mix(in srgb, var(--ok) 25%, var(--surface)); border-color: var(--ok); }
+    .opt.wrong { background: color-mix(in srgb, var(--danger) 25%, var(--surface)); border-color: var(--danger); }
+    .explain {
+      background: var(--surface-2);
+      border-right: 4px solid var(--accent-2);
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-top: 10px;
+      font-size: 0.95rem;
+    }
+    .flashcard {
+      min-height: 150px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+    }
+    .labs { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    label { display: block; margin: 8px 0 4px; font-size: 0.9rem; color: var(--muted); }
+    input[type="range"], input[type="number"] { width: 100%; }
+    .muted { color: var(--muted); font-size: 0.92rem; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>أبطال الرياضيات — أول ثانوي</h1>
+        <small>المنهج الليبي • الجزء الأول والثاني (نسخة موحّدة)</small>
+      </div>
+      <div class="stats">
+        <span class="pill" id="xpPill">XP: 0</span>
+        <span class="pill" id="lvlPill">المستوى 1</span>
+        <span class="pill" id="streakPill">سلسلة: 0</span>
+        <button id="themeBtn" type="button">الوضع الفاتح</button>
+        <button id="resetBtn" type="button">تصفير</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="switcher" role="group" aria-label="اختيار الجزء">
+      <button class="active" data-part="all" type="button">الكل (شامل)</button>
+      <button data-part="p1" type="button">الجزء الأول (الأبواب 1–5)</button>
+      <button data-part="p2" type="button">الجزء الثاني (الأبواب 6–10)</button>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="active" data-tab="chapters" type="button">الأبواب</button>
+      <button data-tab="quiz" type="button">الاختبار التفاعلي</button>
+      <button data-tab="flashcards" type="button">بطاقات القوانين</button>
+      <button data-tab="labs" type="button">المختبرات</button>
+    </div>
+
+    <section id="tab-chapters" class="grid"></section>
+
+    <section id="tab-quiz" class="card hidden">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span class="badge" id="qMeta">سؤال 1</span>
+        <span class="muted" id="qScore">النتيجة: 0</span>
+      </div>
+      <h3 id="qText" style="margin-top:8px;"></h3>
+      <div class="options" id="qOptions"></div>
+      <div id="qExplain" class="explain hidden"></div>
+      <div style="margin-top:12px;display:flex;gap:8px;">
+        <button class="primary" id="nextQBtn" type="button">السؤال التالي</button>
+      </div>
+    </section>
+
+    <section id="tab-flashcards" class="grid hidden"></section>
+
+    <section id="tab-labs" class="labs hidden">
+      <div class="card">
+        <span class="badge">الجزء الأول</span>
+        <h3>مختبر فيثاغورس والنسب المثلثية</h3>
+        <label>الضلع المقابل (أ): <span id="oppVal">3</span></label>
+        <input id="oppRange" type="range" min="1" max="12" value="3" />
+        <label>الضلع المجاور (ب): <span id="adjVal">4</span></label>
+        <input id="adjRange" type="range" min="1" max="12" value="4" />
+        <div class="explain" id="pythagOut"></div>
+      </div>
+
+      <div class="card">
+        <span class="badge">الجزء الثاني</span>
+        <h3>فاحص المعادلة التربيعية والمميز</h3>
+        <p class="muted">الصيغة: أس² + ب س + جـ = 0</p>
+        <label>أ</label><input id="qa" type="number" value="1" />
+        <label>ب</label><input id="qb" type="number" value="-5" />
+        <label>جـ</label><input id="qc" type="number" value="6" />
+        <div class="explain" id="quadOut"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const CHAPTERS = [
+      { id: "p1-1", part: "p1", title: "الباب 1: المجموعات والعمليات عليها", summary: "الانتماء، الاحتواء، الاتحاد، التقاطع، والمجموعة المتممة." },
+      { id: "p1-2", part: "p1", title: "الباب 2: الأسس والجذور واللوغاريتمات", summary: "قوانين الأسس، تبسيط الجذور، والخواص الأساسية للوغاريتمات." },
+      { id: "p1-3", part: "p1", title: "الباب 3: التطابق والتشابه والهندسة المستوية", summary: "حالات تطابق المثلثات، نسب التشابه، والزوايا." },
+      { id: "p1-4", part: "p1", title: "الباب 4: النسب المثلثية للزاوية الحادة", summary: "الجيب، جيب التمام، الظل، ونظرية فيثاغورس." },
+      { id: "p1-5", part: "p1", title: "الباب 5: المعادلات والمتباينات الخطية", summary: "حل معادلات الدرجة الأولى وتمثيل المتباينات." },
+      { id: "p2-6", part: "p2", title: "الباب 6: العلاقات والدوال والتغير", summary: "الدالة، المجال والمدى، والتغير الطردي والعكسي." },
+      { id: "p2-7", part: "p2", title: "الباب 7: المتتاليات والمتسلسلات", summary: "الحد العام والمتتاليات الحسابية والهندسية." },
+      { id: "p2-8", part: "p2", title: "الباب 8: المعادلات التربيعية والمميز", summary: "القانون العام، المميز Δ، وعدد الجذور الحقيقية." },
+      { id: "p2-9", part: "p2", title: "الباب 9: الهندسة الإحداثية والخط المستقيم", summary: "الميل، المسافة بين نقطتين، ومعادلة المستقيم." },
+      { id: "p2-10", part: "p2", title: "الباب 10: الاحتمالات والإحصاء", summary: "فضاء العينة، احتمال الحدث، والمقاييس الأساسية." }
+    ];
+
+    const QUESTIONS = [
+      { part: "p1", q: "إذا كان س² = 16 فإن قيمة س هي:", opts: ["4 فقط", "±4", "-4 فقط", "8"], ans: 1, exp: "الجذر التربيعي لـ 16 يعطي قيمتين: +4 و -4." },
+      { part: "p1", q: "في المثلث القائم بضلعي قائمة 6 و8، طول الوتر يساوي:", opts: ["10", "14", "12", "7"], ans: 0, exp: "√(6² + 8²) = √(36 + 64) = √100 = 10." },
+      { part: "p1", q: "لوغاريتم 100 للأساس 10 يساوي:", opts: ["1", "2", "10", "100"], ans: 1, exp: "لأن 10² = 100." },
+      { part: "p2", q: "مميز المعادلة س² - 5س + 6 = 0 يساوي:", opts: ["1", "25", "49", "-1"], ans: 0, exp: "Δ = ب² - 4أجـ = (-5)² - 4(1)(6) = 25 - 24 = 1." },
+      { part: "p2", q: "إذا كان Δ < 0 للمعادلة التربيعية فهذا يعني:", opts: ["جذران حقيقيان مختلفان", "جذر حقيقي مكرر", "لا توجد جذور حقيقية", "المعامل أ = 0"], ans: 2, exp: "عندما يكون المميز سالبًا لا توجد جذور حقيقية." },
+      { part: "p2", q: "ميل المستقيم المار بالنقطتين (1، 2) و(3، 6) هو:", opts: ["1", "2", "3", "4"], ans: 1, exp: "الميل = (6 - 2) / (3 - 1) = 4 / 2 = 2." }
+    ];
+
+    const FLASHCARDS = [
+      { part: "p1", front: "نظرية فيثاغورس", back: "جـ² = أ² + ب² (للمثلث القائم)" },
+      { part: "p1", front: "ظل الزاوية (tan θ)", back: "المقابل ÷ المجاور" },
+      { part: "p2", front: "المميز (Δ)", back: "Δ = ب² - 4أجـ" },
+      { part: "p2", front: "ميل الخط المستقيم", back: "م = (ص₂ - ص₁) ÷ (س₂ - س₁)" }
+    ];
+
+    const STORAGE_KEYS = {
+      p1: "libyan_math_g10_p1_v1",
+      p2: "libyan_math_g10_p2_v1"
+    };
+
+    function loadPartState(key) {
+      try {
+        return Object.assign({ xp: 0, streak: 0, done: {} }, JSON.parse(localStorage.getItem(key) || "{}"));
+      } catch {
+        return { xp: 0, streak: 0, done: {} };
+      }
+    }
+
+    let state = {
+      part: "all",
+      tab: "chapters",
+      p1: loadPartState(STORAGE_KEYS.p1),
+      p2: loadPartState(STORAGE_KEYS.p2),
+      qIndex: 0,
+      qCorrect: 0,
+      answered: false
+    };
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEYS.p1, JSON.stringify(state.p1));
+      localStorage.setItem(STORAGE_KEYS.p2, JSON.stringify(state.p2));
+    }
+
+    function totalXP() {
+      return (state.p1.xp || 0) + (state.p2.xp || 0);
+    }
+
+    function updateHeader() {
+      const xp = totalXP();
+      const lvl = Math.floor(xp / 100) + 1;
+      const streak = Math.max(state.p1.streak || 0, state.p2.streak || 0);
+      document.getElementById("xpPill").textContent = `XP: ${xp}`;
+      document.getElementById("lvlPill").textContent = `المستوى ${lvl}`;
+      document.getElementById("streakPill").textContent = `سلسلة: ${streak}`;
+    }
+
+    function filteredChapters() {
+      return state.part === "all" ? CHAPTERS : CHAPTERS.filter(c => c.part === state.part);
+    }
+
+    function filteredQuestions() {
+      return state.part === "all" ? QUESTIONS : QUESTIONS.filter(q => q.part === state.part);
+    }
+
+    function renderChapters() {
+      const wrap = document.getElementById("tab-chapters");
+      wrap.innerHTML = "";
+      filteredChapters().forEach(ch => {
+        const bucket = state[ch.part];
+        const done = !!bucket.done[ch.id];
+        const el = document.createElement("div");
+        el.className = "card";
+        el.innerHTML = `
+          <span class="badge">${ch.part === "p1" ? "الجزء الأول" : "الجزء الثاني"}</span>
+          <h3>${ch.title}</h3>
+          <p class="muted">${ch.summary}</p>
+          <div class="bar"><i style="width:${done ? 100 : 0}%"></i></div>
+          <button type="button" class="${done ? "" : "primary"}">${done ? "مكتمل (+50 XP)" : "تحديد كمنجز"}</button>
+        `;
+        el.querySelector("button").addEventListener("click", () => {
+          if (!bucket.done[ch.id]) {
+            bucket.done[ch.id] = true;
+            bucket.xp += 50;
+            saveState();
+            updateHeader();
+            renderChapters();
+          }
+        });
+        wrap.appendChild(el);
+      });
+    }
+
+    function renderQuiz() {
+      const list = filteredQuestions();
+      const idx = state.qIndex % list.length;
+      const item = list[idx];
+      state.answered = false;
+      document.getElementById("qMeta").textContent = `${item.part === "p1" ? "الجزء الأول" : "الجزء الثاني"} • سؤال ${idx + 1} من ${list.length}`;
+      document.getElementById("qScore").textContent = `النتيجة: ${state.qCorrect}`;
+      document.getElementById("qText").textContent = item.q;
+      document.getElementById("qExplain").classList.add("hidden");
+
+      const optsWrap = document.getElementById("qOptions");
+      optsWrap.innerHTML = "";
+      item.opts.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "opt";
+        btn.textContent = opt;
+        btn.addEventListener("click", () => {
+          if (state.answered) return;
+          state.answered = true;
+          const bucket = state[item.part];
+          const allBtns = [...optsWrap.querySelectorAll("button")];
+          allBtns[item.ans].classList.add("correct");
+          if (i === item.ans) {
+            state.qCorrect += 1;
+            bucket.xp += 20;
+            bucket.streak = (bucket.streak || 0) + 1;
+          } else {
+            btn.classList.add("wrong");
+            bucket.streak = 0;
+          }
+          saveState();
+          updateHeader();
+          const exp = document.getElementById("qExplain");
+          exp.textContent = item.exp;
+          exp.classList.remove("hidden");
+        });
+        optsWrap.appendChild(btn);
+      });
+    }
+
+    function renderFlashcards() {
+      const wrap = document.getElementById("tab-flashcards");
+      wrap.innerHTML = "";
+      const list = state.part === "all" ? FLASHCARDS : FLASHCARDS.filter(f => f.part === state.part);
+      list.forEach(fc => {
+        const el = document.createElement("div");
+        el.className = "card flashcard";
+        let flipped = false;
+        el.innerHTML = `<span class="badge">${fc.part === "p1" ? "الجزء الأول" : "الجزء الثاني"}</span><h3>${fc.front}</h3><p class="muted">اضغط لقلب البطاقة</p>`;
+        el.addEventListener("click", () => {
+          flipped = !flipped;
+          el.querySelector("h3").textContent = flipped ? fc.back : fc.front;
+          el.querySelector("p").textContent = flipped ? "الوجه الأمامي" : "اضغط لقلب البطاقة";
+        });
+        wrap.appendChild(el);
+      });
+    }
+
+    function updateLabs() {
+      const opp = Number(document.getElementById("oppRange").value);
+      const adj = Number(document.getElementById("adjRange").value);
+      document.getElementById("oppVal").textContent = opp;
+      document.getElementById("adjVal").textContent = adj;
+      const hyp = Math.hypot(opp, adj).toFixed(2);
+      document.getElementById("pythagOut").innerHTML =
+        `الوتر = <strong>${hyp}</strong> | sin = ${(opp / hyp).toFixed(2)} | cos = ${(adj / hyp).toFixed(2)} | tan = ${(opp / adj).toFixed(2)}`;
+
+      const a = Number(document.getElementById("qa").value);
+      const b = Number(document.getElementById("qb").value);
+      const c = Number(document.getElementById("qc").value);
+      if (a === 0) {
+        document.getElementById("quadOut").textContent = "المعامل (أ) يجب أن يكون غير صفر لتكون المعادلة تربيعية.";
+        return;
+      }
+      const delta = b * b - 4 * a * c;
+      let rootsText = "لا توجد جذور حقيقية";
+      if (delta > 0) {
+        const r1 = ((-b + Math.sqrt(delta)) / (2 * a)).toFixed(2);
+        const r2 = ((-b - Math.sqrt(delta)) / (2 * a)).toFixed(2);
+        rootsText = `جذران حقيقيان: س₁ = ${r1} ، س₂ = ${r2}`;
+      } else if (delta === 0) {
+        rootsText = `جذر حقيقي مكرر: س = ${(-b / (2 * a)).toFixed(2)}`;
+      }
+      document.getElementById("quadOut").innerHTML = `المميز Δ = <strong>${delta}</strong><br/>${rootsText}`;
+    }
+
+    document.querySelectorAll("[data-part]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-part]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.part = btn.dataset.part;
+        state.qIndex = 0;
+        renderAll();
+      });
+    });
+
+    document.querySelectorAll("[data-tab]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-tab]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.tab = btn.dataset.tab;
+        ["chapters", "quiz", "flashcards", "labs"].forEach(t => {
+          document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== state.tab);
+        });
+      });
+    });
+
+    document.getElementById("nextQBtn").addEventListener("click", () => {
+      state.qIndex += 1;
+      renderQuiz();
+    });
+
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      document.body.classList.toggle("light");
+      document.getElementById("themeBtn").textContent = document.body.classList.contains("light") ? "الوضع الداكن" : "الوضع الفاتح";
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEYS.p1);
+      localStorage.removeItem(STORAGE_KEYS.p2);
+      state.p1 = loadPartState(STORAGE_KEYS.p1);
+      state.p2 = loadPartState(STORAGE_KEYS.p2);
+      state.qIndex = 0;
+      state.qCorrect = 0;
+      updateHeader();
+      renderAll();
+    });
+
+    ["oppRange", "adjRange", "qa", "qb", "qc"].forEach(id => {
+      document.getElementById(id).addEventListener("input", updateLabs);
+    });
+
+    function renderAll() {
+      renderChapters();
+      renderQuiz();
+      renderFlashcards();
+      updateLabs();
+    }
+
+    updateHeader();
+    renderAll();
+  </script>
+</body>
+</html>
